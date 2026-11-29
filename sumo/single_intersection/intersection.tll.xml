@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fixed-time programme for scenario S2 (Webster): cycle 100 s
+  P1 E-W through+right 30 s | P2 E-W left 10 s | P3 N-S through+right 30 s | P4 N-S left 10 s
+  each green followed by 3 s yellow + 2 s all-red.
+
+  Signal index (position in the state string):
+   0 N right   1 N through   2 N left
+   3 E right   4 E through   5 E left
+   6 S right   7 S through   8 S left
+   9 W right  10 W through  11 W left
+-->
+<tlLogics>
+    <tlLogic id="C" type="static" programID="fixed_S2" offset="0">
+        <phase duration="30" state="rrrGGrrrrGGr" name="P1_EW_through"/>
+        <phase duration="3"  state="rrryyrrrryyr"/>
+        <phase duration="2"  state="rrrrrrrrrrrr"/>
+        <phase duration="10" state="rrrrrGrrrrrG" name="P2_EW_left"/>
+        <phase duration="3"  state="rrrrryrrrrry"/>
+        <phase duration="2"  state="rrrrrrrrrrrr"/>
+        <phase duration="30" state="GGrrrrGGrrrr" name="P3_NS_through"/>
+        <phase duration="3"  state="yyrrrryyrrrr"/>
+        <phase duration="2"  state="rrrrrrrrrrrr"/>
+        <phase duration="10" state="rrGrrrrrGrrr" name="P4_NS_left"/>
+        <phase duration="3"  state="rryrrrrryrrr"/>
+        <phase duration="2"  state="rrrrrrrrrrrr"/>
+    </tlLogic>
+
+    <!-- fix which connection gets which signal index -->
+    <connection from="N_C" to="C_W" fromLane="0" toLane="0" tl="C" linkIndex="0"/>
+    <connection from="N_C" to="C_S" fromLane="0" toLane="0" tl="C" linkIndex="1"/>
+    <connection from="N_C" to="C_E" fromLane="1" toLane="1" tl="C" linkIndex="2"/>
+    <connection from="E_C" to="C_N" fromLane="0" toLane="0" tl="C" linkIndex="3"/>
+    <connection from="E_C" to="C_W" fromLane="0" toLane="0" tl="C" linkIndex="4"/>
+    <connection from="E_C" to="C_S" fromLane="1" toLane="1" tl="C" linkIndex="5"/>
+    <connection from="S_C" to="C_E" fromLane="0" toLane="0" tl="C" linkIndex="6"/>
+    <connection from="S_C" to="C_N" fromLane="0" toLane="0" tl="C" linkIndex="7"/>
+    <connection from="S_C" to="C_W" fromLane="1" toLane="1" tl="C" linkIndex="8"/>
+    <connection from="W_C" to="C_S" fromLane="0" toLane="0" tl="C" linkIndex="9"/>
+    <connection from="W_C" to="C_E" fromLane="0" toLane="0" tl="C" linkIndex="10"/>
+    <connection from="W_C" to="C_N" fromLane="1" toLane="1" tl="C" linkIndex="11"/>
+</tlLogics>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Connections: lane 0 = through + right, lane 1 = left only (right-hand traffic) -->
+<connections>
+    <!-- from North (southbound): right = West, through = South, left = East -->
+    <connection from="N_C" to="C_W" fromLane="0" toLane="0"/>
+    <connection from="N_C" to="C_S" fromLane="0" toLane="0"/>
+    <connection from="N_C" to="C_E" fromLane="1" toLane="1"/>
+    <!-- from East (westbound): right = North, through = West, left = South -->
+    <connection from="E_C" to="C_N" fromLane="0" toLane="0"/>
+    <connection from="E_C" to="C_W" fromLane="0" toLane="0"/>
+    <connection from="E_C" to="C_S" fromLane="1" toLane="1"/>
+    <!-- from South (northbound): right = East, through = North, left = West -->
+    <connection from="S_C" to="C_E" fromLane="0" toLane="0"/>
+    <connection from="S_C" to="C_N" fromLane="0" toLane="0"/>
+    <connection from="S_C" to="C_W" fromLane="1" toLane="1"/>
+    <!-- from West (eastbound): right = South, through = East, left = North -->
+    <connection from="W_C" to="C_S" fromLane="0" toLane="0"/>
+    <connection from="W_C" to="C_E" fromLane="0" toLane="0"/>
+    <connection from="W_C" to="C_N" fromLane="1" toLane="1"/>
+</connections>

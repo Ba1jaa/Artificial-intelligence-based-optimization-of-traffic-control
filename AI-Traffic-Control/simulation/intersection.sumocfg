@@ -1,0 +1,19 @@
+<configuration>
+    <input>
+        <net-file value="../network/intersection.net.xml"/>
+        <route-files value="../routes/traffic.rou.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <end value="3900"/>
+    </time>
+    <processing>
+        <time-to-teleport value="-1"/>
+    </processing>
+    <random_number>
+        <seed value="1001"/>
+    </random_number>
+    <output>
+        <tripinfo-output value="../results/tripinfo.xml"/>
+    </output>
+</configuration>

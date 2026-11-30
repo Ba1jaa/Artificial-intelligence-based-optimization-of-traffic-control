@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Mac
+.DS_Store
+
+# SUMO output (made again every run)
+results/tripinfo.xml
+results/summary.xml

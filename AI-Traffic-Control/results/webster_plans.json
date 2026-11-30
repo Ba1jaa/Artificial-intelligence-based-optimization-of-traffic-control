@@ -1,0 +1,78 @@
+{
+  "saturation_flow": {
+    "through": 1704,
+    "left": 1674
+  },
+  "lost_time_per_phase": {
+    "through": 5.2,
+    "left": 4.91
+  },
+  "measured": {
+    "W_C_0": {
+      "sat_flow": 1703.8619556285948,
+      "headway": 2.1128472222222223,
+      "startup_lost": 0.6736111111111107,
+      "yellow_used": 0.475390625,
+      "lost_per_phase": 5.1982204861111105,
+      "greens_used": 40
+    },
+    "W_C_1": {
+      "sat_flow": 1673.6581337737407,
+      "headway": 2.1509769094138544,
+      "startup_lost": 0.3960923623445822,
+      "yellow_used": 0.4839698046181173,
+      "lost_per_phase": 4.912122557726465,
+      "greens_used": 40
+    }
+  },
+  "plans": {
+    "S1": {
+      "cycle": 60,
+      "greens": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "webster_C0": 54.6,
+      "Y": 0.353,
+      "L": 20.2
+    },
+    "S2": {
+      "cycle": 110,
+      "greens": [
+        35,
+        10,
+        35,
+        10
+      ],
+      "webster_C0": 100.2,
+      "Y": 0.647,
+      "L": 20.2
+    },
+    "S3": {
+      "cycle": 120,
+      "greens": [
+        54,
+        10,
+        26,
+        10
+      ],
+      "webster_C0": 133.6,
+      "Y": 0.736,
+      "L": 20.2
+    },
+    "S4": {
+      "cycle": 120,
+      "greens": [
+        40,
+        10,
+        40,
+        10
+      ],
+      "webster_C0": 120.3,
+      "Y": 0.706,
+      "L": 20.2
+    }
+  }
+}

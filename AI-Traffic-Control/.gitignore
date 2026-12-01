@@ -9,3 +9,5 @@ __pycache__/
 # SUMO output (made again every run)
 results/tripinfo.xml
 results/summary.xml
+results/tripinfo*.xml
+routes/generated/

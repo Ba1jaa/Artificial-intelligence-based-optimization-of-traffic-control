@@ -1,4 +1,7 @@
 """Fixed-time (Webster) traffic signal controller."""
+import json
+import os
+
 import traci
 
 # signal order: N(right,through,left) E(...) S(...) W(...)
@@ -10,13 +13,30 @@ GREEN_STATES = [
 ]
 ALL_RED = "rrrrrrrrrrrr"
 
-# Webster green times (s) for P1, P2, P3, P4 (research methodology, section 5.4)
-WEBSTER_PLANS = {
-    "S1": (10, 10, 10, 10),   # cycle  60 s
-    "S2": (30, 10, 30, 10),   # cycle 100 s
-    "S3": (54, 10, 26, 10),   # cycle 120 s
-    "S4": (35, 10, 35, 10),   # cycle 110 s (made for the hourly average)
-}
+# # Webster green times (s) for P1, P2, P3, P4 (research methodology, section 5.4)
+# WEBSTER_PLANS = {
+#     "S1": (10, 10, 10, 10),   # cycle  60 s
+#     "S2": (30, 10, 30, 10),   # cycle 100 s
+#     "S3": (54, 10, 26, 10),   # cycle 120 s
+#     "S4": (35, 10, 35, 10),   # cycle 110 s (made for the hourly average)
+# }
+
+# Webster green times (s) for P1, P2, P3, P4, written by simulation/calibrate_webster.py
+_PLANS_JSON = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "results", "webster_plans.json")
+
+
+def _load_plans():
+    try:
+        with open(_PLANS_JSON) as f:
+            plans = json.load(f)["plans"]
+    except (OSError, KeyError, ValueError) as e:
+        raise SystemExit(f"Cannot read Webster plans from {_PLANS_JSON} ({e}).\n"
+                         "Run: python simulation/calibrate_webster.py")
+    return {name: tuple(p["greens"]) for name, p in plans.items()}
+
+
+WEBSTER_PLANS = _load_plans()
 
 
 class FixedTimeController:

@@ -1,0 +1,5 @@
+controller,scenario,runs,avg_waiting_time_s_mean,avg_waiting_time_s_std,avg_queue_veh_mean,avg_queue_veh_std,throughput_veh_h_mean,throughput_veh_h_std,avg_time_loss_s_mean,avg_time_loss_s_std,los
+fixed_time,S1,10,89.41,28.76,30.38,10.63,1161.5,32.45,116.84,39.55,F
+fixed_time,S2,10,52.57,10.36,32.84,6.73,2189.8,40.81,70.79,15.79,E
+fixed_time,S3,10,71.22,6.87,49.48,4.86,2418.5,27.51,99.5,10.57,F
+fixed_time,S4,10,82.33,3.54,53.1,2.41,2211.8,30.76,117.99,5.91,F

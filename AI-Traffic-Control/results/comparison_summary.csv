@@ -1,0 +1,61 @@
+controller,scenario,metric,mean,std,change_pct_vs_fixed,seeds_better,paired_t,significant_5pct
+Fixed-time,S1,avg_waiting_time_s,28.6,4.28,,,,
+Fixed-time,S1,max_waiting_time_s,118.2,33.07,,,,
+Fixed-time,S1,avg_queue_veh,9.81,1.65,,,,
+Fixed-time,S1,avg_time_loss_s,38.19,5.41,,,,
+Fixed-time,S1,throughput_veh_h,1191.4,40.8,,,,
+Fixed-time,S2,avg_waiting_time_s,43.2,4.44,,,,
+Fixed-time,S2,max_waiting_time_s,180.2,20.65,,,,
+Fixed-time,S2,avg_queue_veh,27.1,3.06,,,,
+Fixed-time,S2,avg_time_loss_s,56.73,6.68,,,,
+Fixed-time,S2,throughput_veh_h,2213.5,42.98,,,,
+Fixed-time,S3,avg_waiting_time_s,53.87,6.07,,,,
+Fixed-time,S3,max_waiting_time_s,324.0,57.8,,,,
+Fixed-time,S3,avg_queue_veh,38.14,4.5,,,,
+Fixed-time,S3,avg_time_loss_s,70.73,9.92,,,,
+Fixed-time,S3,throughput_veh_h,2489.1,27.61,,,,
+Fixed-time,S4,avg_waiting_time_s,78.3,4.26,,,,
+Fixed-time,S4,max_waiting_time_s,367.2,76.51,,,,
+Fixed-time,S4,avg_queue_veh,51.04,3.07,,,,
+Fixed-time,S4,avg_time_loss_s,109.57,7.21,,,,
+Fixed-time,S4,throughput_veh_h,2255.0,25.77,,,,
+"Q-learning, queue reward",S1,avg_waiting_time_s,25.96,2.99,-9.2,7/10,-1.49,no
+"Q-learning, queue reward",S1,max_waiting_time_s,475.5,105.49,302.3,0/10,9.62,yes
+"Q-learning, queue reward",S1,avg_queue_veh,9.08,1.07,-7.4,7/10,-1.2,no
+"Q-learning, queue reward",S1,avg_time_loss_s,34.36,3.13,-10.0,7/10,-1.91,no
+"Q-learning, queue reward",S1,throughput_veh_h,1193.4,39.81,0.2,6/10,1.3,no
+"Q-learning, queue reward",S2,avg_waiting_time_s,77.28,5.97,78.9,0/10,22.39,yes
+"Q-learning, queue reward",S2,max_waiting_time_s,737.8,98.05,309.4,0/10,17.05,yes
+"Q-learning, queue reward",S2,avg_queue_veh,48.49,4.44,78.9,0/10,21.04,yes
+"Q-learning, queue reward",S2,avg_time_loss_s,100.86,8.39,77.8,0/10,21.22,yes
+"Q-learning, queue reward",S2,throughput_veh_h,2181.6,35.5,-1.4,0/10,-7.4,yes
+"Q-learning, queue reward",S3,avg_waiting_time_s,103.42,7.99,92.0,0/10,16.53,yes
+"Q-learning, queue reward",S3,max_waiting_time_s,1001.2,182.45,209.0,0/10,10.96,yes
+"Q-learning, queue reward",S3,avg_queue_veh,70.48,6.72,84.8,0/10,14.09,yes
+"Q-learning, queue reward",S3,avg_time_loss_s,143.06,7.59,102.3,0/10,16.96,yes
+"Q-learning, queue reward",S3,throughput_veh_h,2338.4,72.39,-6.1,0/10,-6.82,yes
+"Q-learning, queue reward",S4,avg_waiting_time_s,93.86,14.03,19.9,1/10,3.82,yes
+"Q-learning, queue reward",S4,max_waiting_time_s,907.2,124.29,147.1,0/10,10.66,yes
+"Q-learning, queue reward",S4,avg_queue_veh,61.34,8.1,20.2,0/10,4.74,yes
+"Q-learning, queue reward",S4,avg_time_loss_s,126.94,17.14,15.9,1/10,3.67,yes
+"Q-learning, queue reward",S4,throughput_veh_h,2239.7,70.2,-0.7,6/10,-0.62,no
+"Q-learning, wait reward",S1,avg_waiting_time_s,18.7,1.94,-34.6,10/10,-10.39,yes
+"Q-learning, wait reward",S1,max_waiting_time_s,273.0,31.33,131.0,0/10,9.15,yes
+"Q-learning, wait reward",S1,avg_queue_veh,6.54,0.85,-33.3,10/10,-9.96,yes
+"Q-learning, wait reward",S1,avg_time_loss_s,27.1,2.49,-29.0,10/10,-9.47,yes
+"Q-learning, wait reward",S1,throughput_veh_h,1194.4,41.26,0.3,7/10,2.6,yes
+"Q-learning, wait reward",S2,avg_waiting_time_s,55.95,4.96,29.5,0/10,7.55,yes
+"Q-learning, wait reward",S2,max_waiting_time_s,363.4,49.23,101.7,0/10,9.68,yes
+"Q-learning, wait reward",S2,avg_queue_veh,35.12,3.72,29.6,0/10,7.45,yes
+"Q-learning, wait reward",S2,avg_time_loss_s,78.54,6.77,38.5,0/10,9.16,yes
+"Q-learning, wait reward",S2,throughput_veh_h,2197.3,42.05,-0.7,1/10,-4.47,yes
+"Q-learning, wait reward",S3,avg_waiting_time_s,88.23,15.05,63.8,0/10,6.77,yes
+"Q-learning, wait reward",S3,max_waiting_time_s,567.9,103.86,75.3,0/10,6.26,yes
+"Q-learning, wait reward",S3,avg_queue_veh,59.97,7.98,57.3,0/10,7.44,yes
+"Q-learning, wait reward",S3,avg_time_loss_s,133.36,20.68,88.5,0/10,8.5,yes
+"Q-learning, wait reward",S3,throughput_veh_h,2360.0,83.08,-5.2,0/10,-5.53,yes
+"Q-learning, wait reward",S4,avg_waiting_time_s,72.99,10.02,-6.8,7/10,-2.19,no
+"Q-learning, wait reward",S4,max_waiting_time_s,472.0,111.12,28.5,3/10,1.96,no
+"Q-learning, wait reward",S4,avg_queue_veh,47.87,6.1,-6.2,7/10,-2.23,no
+"Q-learning, wait reward",S4,avg_time_loss_s,108.32,15.59,-1.1,6/10,-0.37,no
+"Q-learning, wait reward",S4,throughput_veh_h,2269.6,42.65,0.6,7/10,1.24,no

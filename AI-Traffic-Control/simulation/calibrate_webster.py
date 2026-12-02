@@ -29,7 +29,8 @@ TLS = "C"
 YELLOW, ALL_RED = 3, 2
 YAR = YELLOW + ALL_RED              # 5 s change interval after every green
 MIN_GREEN = 10
-CYCLE_MIN, CYCLE_MAX = 60, 120
+CYCLE_MIN, CYCLE_MAX = 60, 150
+TARGET_X = 0.90          # grow the cycle until every phase is at or below this degree of saturation
 
 # Turning split (methodology 5.1): lane 0 = through + right, lane 1 = left
 SHARE_LANE0 = 0.70 + 0.15
@@ -179,13 +180,14 @@ def flow_ratios(ew, ns, s0, s1):
             SHARE_LANE0 * ns / s0, SHARE_LANE1 * ns / s1]
 
 
-def webster(ew, ns, s0, s1, tl0, tl1):
+def webster_for_cycle(ew, ns, s0, s1, tl0, tl1, cycle=None):
     y = flow_ratios(ew, ns, s0, s1)
     tl = [tl0, tl1, tl0, tl1]
     L = sum(tl)
     Y = sum(y)
     c0 = (1.5 * L + 5) / (1 - Y) if Y < 1 else float("inf")
-    cycle = int(min(CYCLE_MAX, max(CYCLE_MIN, math.ceil(c0 / 10) * 10))) if Y < 1 else CYCLE_MAX
+    if cycle is None:
+        cycle = int(min(CYCLE_MAX, max(CYCLE_MIN, math.ceil(c0 / 10) * 10))) if Y < 1 else CYCLE_MAX
 
     # displayed green = effective green + lost time - change interval
     total_green = cycle - 4 * YAR
@@ -211,6 +213,16 @@ def webster(ew, ns, s0, s1, tl0, tl1):
     greens = [int(round(g)) for g in disp]
     greens[greens.index(max(greens))] += total_green - sum(greens)
     return {"C0": c0, "cycle": cycle, "greens": greens, "Y": Y, "L": L}
+
+def webster(ew, ns, s0, s1, tl0, tl1):
+    """Webster plan, then lengthen the cycle until no phase is over TARGET_X."""
+    plan = webster_for_cycle(ew, ns, s0, s1, tl0, tl1)
+    while plan["cycle"] + 10 <= CYCLE_MAX:
+        x = saturation_degree(ew, ns, plan["cycle"], plan["greens"], s0, s1, tl0, tl1)
+        if max(x) <= TARGET_X:
+            break
+        plan = webster_for_cycle(ew, ns, s0, s1, tl0, tl1, plan["cycle"] + 10)
+    return plan
 
 
 def saturation_degree(ew, ns, cycle, greens, s0, s1, tl0, tl1):
